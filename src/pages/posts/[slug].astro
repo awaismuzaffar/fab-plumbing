@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+type Post = {
+  title: string;
+  date: string;
+  excerpt: string;
+  content: string;
+};
+
+export function getStaticPaths() {
+  const posts: Record<string, Post> = {
+    'plumbing-advice-and-tips': {
+      title: 'Plumbing Advice & Tips',
+      date: '10 Jan 2026',
+      excerpt: 'Helpful plumbing advice for homeowners.',
+      content: `
+        <p>This is a hardcoded blog post for testing your Astro dynamic route.</p>
+        <p>You are viewing the post with the slug: <strong>plumbing-advice-and-tips</strong>.</p>
+        <p>Later, you can replace this hardcoded object with data from an API or CMS.</p>
+      `,
+    },
+    'boiler-repair-guide': {
+      title: 'Boiler Repair Guide',
+      date: '12 Jan 2026',
+      excerpt: 'What to check before calling an engineer.',
+      content: `
+        <p>This is another hardcoded post.</p>
+        <p>Useful for testing multiple slugs.</p>
+      `,
+    },
+  };
+
+  return Object.entries(posts).map(([slug, post]) => ({
+    params: { slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<BaseLayout title={post.title}>
+  <article class="blog-post">
+    <p>{post.date}</p>
+    <h1>{post.title}</h1>
+    <p>{post.excerpt}</p>
+    <div set:html={post.content} />
+  </article>
+</BaseLayout>

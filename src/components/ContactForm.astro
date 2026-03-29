@@ -1,0 +1,80 @@
+<section class="section contact">
+  <section class="section-left">
+    <div class="contact-card">
+      <h2>Get in Touch</h2>
+      <p>
+        Contact Fab Plumbing for trusted plumbing services for homes and
+        businesses. We aim to respond quickly, explain the work clearly, and
+        deliver a high standard of service every time.
+      </p>
+      <br />
+      <div class="contact-highlights">
+        <div class="highlight-item">
+          <div class="highlight-text">
+          <span class="highlight-icon">❯</span>
+            <strong>Same-day help</strong>
+            <span>Fast response for urgent issues</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-text">
+          <span class="highlight-icon">❯</span>
+            <strong>Qualified engineers</strong>
+            <span>Work completed to a professional standard</span>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-text">
+          <span class="highlight-icon">❯</span>
+            <strong>Transparent quotes</strong>
+            <span>No hidden surprises</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="registered-logos">
+      <img src="/GasSafe2-b4fc40c2-1920w.webp" alt="Gas Safe" />
+      <img src="/WRAS-Logo-1920w.webp" alt="WRAS" />
+      <img src="/city+and+guilds-1920w.png" alt="City and Guilds" />
+      <img src="/unv+water-1920w.webp" alt="Water certification" />
+    </div>
+  </section>
+  <section class="section-right">
+    <form id="contact-form" method="POST" action="/api/contact" >
+      <input type="text" name="name" placeholder="Name (Required)" required />
+      <input type="email" name="email" placeholder="Email (Required)" required />
+      <input type="tel" name="phone" placeholder="Phone" required />
+      <textarea
+        name="message"
+        rows="4"
+        placeholder="Message (Required)"
+        required
+      ></textarea>
+      <button type="submit">Send message</button>
+      <p id="form-status" aria-live="polite"></p>
+    </form>
+  </section>
+</section>
+
+<script>
+  const form = document.querySelector('#contact-form') as HTMLFormElement;
+  const status = document.querySelector('#form-status');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (status) status.textContent = 'Sending...';
+
+    const formData = new FormData(form);
+
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      body: formData,
+    });
+
+    await response.json();
+
+    if (status) status.textContent = "Your message has been sent.";
+
+  });
+</script>
